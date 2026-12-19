@@ -13,17 +13,17 @@ project:
     (Theorem 3.1), a stack of 2r(t − 1) entries, alternately r and 3, whose
     height grows with the product of t and r. This entry proves in Lean:
     (1) the star bound U(t, r) ≤ T_{2(t−2)}(6r·r!) for all t, r ≥ 2, a
-    tower whose height does not depend on the number of colours; (2) that
-    it is smaller than Taylor's bound for all t, r ≥ 2; (3) the short bound
-    U(t, r) ≤ T_{2(t+r−2)}(12) for all t, r ≥ 1; (4) that it is smaller
-    than Taylor's bound for all t ≥ 3, r ≥ 2; and (5) the corollary that
+    tower whose height does not depend on the number of colours, (2) that
+    it is smaller than Taylor's bound for all t, r ≥ 2, (3) the short bound
+    U(t, r) ≤ T_{2(t+r−2)}(12) for all t, r ≥ 1, (4) that it is smaller
+    than Taylor's bound for all t ≥ 3, r ≥ 2, and (5) the corollary that
     for t, k ≥ 2 and n ≥ T_{2(t−2)}(6k·k!) every k-colouring of F_2^n has a
     t-dimensional subspace whose nonzero vectors all have the same colour.
     The bounds are stated for every n at least the tower. Method of the
     star bound: densities at r + 1 scales. A two-scale lemma (change of
     density, a noise inequality and a box lemma for product measures) finds
     a system of disjoint sets over which every colour that is dense at a
-    larger scale has a star, while colours that are rare are avoided; a
+    larger scale has a star, while colours that are rare are avoided. A
     pigeonhole over the scales gives U(t, r) ≤ 2^(2^(2r·U(t−1, r))).
     Method of the short bound: Taylor's Lemma 2.1, used in separate blocks
     rather than nested, gives a recursion in which t and r add instead of
@@ -31,14 +31,14 @@ project:
     indicator vectors of disjoint nonempty sets are linearly independent.
     As far as we found, both bounds are new: a literature search on
     2026-12-18 (arXiv, OpenAlex, Semantic Scholar, zbMATH, MathOverflow,
-    Zenodo, GitHub and the papers citing Taylor; MathSciNet and Google
-    Scholar were not used) found no stated bound better than Taylor's and
+    Zenodo, GitHub and the papers citing Taylor, but not MathSciNet or
+    Google Scholar) found no stated bound better than Taylor's and
     no theorem that implies either bound. The ideas are known in nearby
     settings: bounds of height independent of the number of colours were
-    known for sums of integers (Sanders 2020; Chapman and Prendiville 2020)
+    known for sums of integers (Sanders 2020, Chapman and Prendiville 2020)
     and for subspaces of F_2^n (Bishnoi and Kucheriya 2026), and the star
     argument is an analogue of those density methods for set unions. No
-    human expert has checked the proofs in words; this entry is their Lean
+    human expert has checked the proofs in words. This entry is their Lean
     verification.
   authors:
     - "Tuna Ovul"
@@ -63,13 +63,13 @@ sources:
       found by an agent checking the literature, and the star bound by an
       agent refereeing the short bound. Five referee reports, each by a
       separate AI session that had not written the argument, are in the
-      repository; they accept both proofs. The referees belong to the same
+      repository, and they accept both proofs. The referees belong to the same
       family of models as the authors, and no human expert has checked the
       proofs. The repository also records a better form of the short bound,
       T_{2(t+r−4)}(15) for t ≥ 3, r ≥ 2, and a version of the star bound
       with a different size for each colour, both by hand only and not part
       of this entry. As far as we found, both bounds are new (see the
-      project description for the search); the literature section of the
+      project description for the search). The literature section of the
       repository's README lists what was read and what was not.
     author_endorsement: n/a
   - title: "Ramsey's theorem for n-parameter sets"
@@ -136,7 +136,7 @@ sources:
     relationship: background
     note: >-
       Another bound of height independent of the number of colours, for
-      Brauer configurations in the integers; one of the density methods the
+      Brauer configurations in the integers. It is one of the density methods the
       star argument is close to.
     author_endorsement: not-contacted
   - title: "Multicolor vector space Ramsey numbers over the binary field"
@@ -152,7 +152,7 @@ sources:
       by a tower of 2^(t−1) − 1 entries with top c_t·k·log k, independent of
       k in height. The corollary of this entry, a tower of 2t − 2 entries
       when written with top 2.3·k·log k, is smaller for every fixed t ≥ 4
-      and many colours; for t = 3 their bound is better. These comparisons
+      and many colours. For t = 3 their bound is better. These comparisons
       are by hand, not in Lean.
     author_endorsement: not-contacted
   - title: "Vector space Ramsey numbers and weakly Sidorenko affine configurations"
@@ -205,15 +205,15 @@ status:
     Formalizes, with Mathlib notions only: for t, r ≥ 2 and every
     n ≥ T_{2(t−2)}(6r·r!), and for t, r ≥ 1 and every n ≥ T_{2(t+r−2)}(12),
     every colouring Finset (Fin n) → Fin r has t pairwise disjoint nonempty
-    sets all of whose nonempty unions have one colour; both towers are
-    smaller than Taylor's bound (for t, r ≥ 2, respectively t ≥ 3, r ≥ 2);
-    and for t, k ≥ 2 and every n ≥ T_{2(t−2)}(6k·k!), every colouring
+    sets all of whose nonempty unions have one colour. Both towers are
+    smaller than Taylor's bound (for t, r ≥ 2, respectively t ≥ 3, r ≥ 2).
+    For t, k ≥ 2 and every n ≥ T_{2(t−2)}(6k·k!), every colouring
     (Fin n → ZMod 2) → Fin k has a t-dimensional subspace whose nonzero
     vectors have one colour. Not formalized: the better hand-checked form
     T_{2(t+r−4)}(15) of the short bound, the version of the star bound with
     a different size for each colour, the comparisons of the corollary with
     other bounds for F_2^n, and any lower bound. The least number U(t, r)
-    is not defined in Lean; the statements say that every n at least the
+    is not defined in Lean. The statements say that every n at least the
     tower works, which is the claim U(t, r) ≤ tower.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -275,14 +275,14 @@ automation:
     chose the direction and decided on publication. AI agents (Claude
     models) found the proofs in words, refereed them, wrote the formal
     statements and the Lean proofs, and the Lean kernel checked them. The
-    formal statements were not locked before proving; they were restated
+    formal statements were not locked before proving. They were restated
     independently in Check.lean of the source repository, which was
     published with the human maintainer's approval.
 
 fidelity:
   divergences: >-
     None known. The theorems quantify over every n at least the tower, for
-    colourings χ : Finset (Fin n) → Fin r of all subsets of Fin n; the
+    colourings χ : Finset (Fin n) → Fin r of all subsets of Fin n. The
     colour of the empty set plays no role, because the unions in the
     conclusion are unions of nonempty sets. T.biUnion D is the union of the
     D i with i ∈ T. Towers are written with Nat.iterate:
@@ -293,7 +293,7 @@ fidelity:
     under the hypotheses. In subspace_bound, F_2^n is Fin n → ZMod 2, the
     colouring χ is of all vectors (the colour of 0 plays no role), and the
     dimension is Module.finrank (ZMod 2) W. short_bound_lt_taylor assumes
-    t ≥ 3, as in the source; for t = r = 2 the short bound is larger than
+    t ≥ 3, as in the source. For t = r = 2 the short bound is larger than
     Taylor's.
 
 review:
@@ -334,7 +334,7 @@ alignment:
       note: >-
         As star_bound, with 1 ≤ t, 1 ≤ r and
         (fun y => 2 ^ y)^[2 * (t + r − 2)] 12 ≤ n. PROOF_SHORT.md proves the
-        slightly stronger 4·U(t, r) ≤ T_{2(t+r−2)}(12); Challenge.lean states
+        slightly stronger 4·U(t, r) ≤ T_{2(t+r−2)}(12), while Challenge.lean states
         U(t, r) ≤ T_{2(t+r−2)}(12).
     - source: "The short bound is smaller than Taylor's bound for t ≥ 3, r ≥ 2"
       lean: "DisjointUnionsBounds.short_bound_lt_taylor"
@@ -355,8 +355,8 @@ alignment:
         ∃ c, ∀ w ∈ W, w ≠ 0 → χ w = c.
 
 acknowledgements: >-
-  Mathlib. R. L. Graham and B. L. Rothschild for the theorem; A. D. Taylor
-  for the lemma used in the short bound and for the bound compared with;
+  Mathlib. R. L. Graham and B. L. Rothschild for the theorem. A. D. Taylor
+  for the lemma used in the short bound and for the bound compared with.
   T. Sanders, J. Chapman and S. Prendiville, and A. Bishnoi and G. Kucheriya
   for the density methods in the integers and in F_2^n that the star
   argument carries over to set unions.

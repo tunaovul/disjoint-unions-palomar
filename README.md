@@ -62,8 +62,8 @@ end DisjointUnionsBounds
   at commit `bf21491`, word for word, under new names. They use no definitions of their own.
 - `(fun y => 2 ^ y)^[h] x` is $T_h(x)$, with Mathlib's `Nat.iterate`. Taylor's bound
   (Theorem 3.1 of his paper) is `(fun y => r ^ 3 ^ y)^[r * (t - 1)] 1`, where `r ^ 3 ^ y` is
-  `r ^ (3 ^ y)`; for example $t = r = 2$ gives $2^{3^{2^3}}$.
-- The bounds hold for every $n$ at least the tower, which is the claim $U(t,r) \le$ tower; $U$
+  `r ^ (3 ^ y)`. For example $t = r = 2$ gives $2^{3^{2^3}}$.
+- The bounds hold for every $n$ at least the tower, which is the claim $U(t,r) \le$ tower. $U$
   itself is not defined. The ground set is `Fin n`. A colouring also gives a colour to the empty
   set, which plays no role, because the unions in the conclusion are unions of nonempty sets.
   `T.biUnion D` is the union of the sets `D i` with `i ∈ T`.
@@ -71,7 +71,7 @@ end DisjointUnionsBounds
   plays no role. The reduction from the disjoint unions theorem is well known: disjoint nonempty
   sets have linearly independent indicator vectors.
 - `t - 2`, `t + r - 2` and `t - 1` are natural subtraction, harmless under the hypotheses.
-  `short_bound_lt_taylor` assumes $t \ge 3$; for $t = r = 2$ the short bound is larger than
+  `short_bound_lt_taylor` assumes $t \ge 3$. For $t = r = 2$ the short bound is larger than
   Taylor's.
 
 ## The bounds
@@ -93,7 +93,7 @@ For $\mathbb F_2^n$, the corollary is smaller than the bounds stated by Frederic
 (2025) and by Bishnoi and Kucheriya (2026) for every fixed $t \ge 4$ and many colours. It is not
 necessarily the best that known methods give: Conlon, Fox, Pham and Yepremyan (2024) remark, without
 a proof, that an adaptation of Sanders' method gives, for two colours, a tower whose height is
-bounded independently of $t$. These comparisons are by hand, not in Lean; see the source README.
+bounded independently of $t$. These comparisons are by hand, not in Lean. See the source README.
 
 ## Layout
 
@@ -127,7 +127,7 @@ brief:
   every colour that is dense at a larger scale has a star: a set $x$, disjoint from the members of
   $D$, such that $x$ and all $x \cup s$, $s$ a union of members of $D$, have that colour. A pigeonhole over the scales gives
   $U(t,r) \le 2^{2^{2r \cdot U(t-1,r)}}$. The argument is an analogue for set unions of density
-  methods known for sums of integers and for $\mathbb F_2^n$ (Sanders; Chapman and Prendiville;
+  methods known for sums of integers and for $\mathbb F_2^n$ (work of Sanders, of Chapman and Prendiville, and of
   Bishnoi and Kucheriya), not a new method.
 
 This repository is a port of
@@ -159,7 +159,7 @@ kernels, and the five theorems use exactly `propext`, `Classical.choice` and `Qu
 ## Provenance and AI use
 
 The proofs in words, the referee reports, the formal statements and the Lean proofs were produced
-by Claude (Anthropic) models; the human maintainer chose the direction and decided on publication.
+by Claude (Anthropic) models. The human maintainer chose the direction and decided on publication.
 The referees belong to the same family of models as the authors, so a reading by a human expert
 would be very welcome. See `formalization.yaml` for details.
 
