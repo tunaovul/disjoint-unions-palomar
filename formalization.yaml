@@ -1,0 +1,362 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two tower bounds for the disjoint unions theorem"
+  description: >-
+    The disjoint unions theorem of Graham and Rothschild (1971) says that
+    for all t and r there is an n such that every colouring of the subsets
+    of an n-element set with r colours has t pairwise disjoint nonempty sets
+    all of whose nonempty unions have the same colour. Let U(t, r) be the
+    least such n, and T_h(x) a tower of h twos topped by x. The best upper
+    bound we found stated in the literature is A. D. Taylor's of 1981
+    (Theorem 3.1), a stack of 2r(t − 1) entries, alternately r and 3, whose
+    height grows with the product of t and r. This entry proves in Lean:
+    (1) the star bound U(t, r) ≤ T_{2(t−2)}(6r·r!) for all t, r ≥ 2, a
+    tower whose height does not depend on the number of colours; (2) that
+    it is smaller than Taylor's bound for all t, r ≥ 2; (3) the short bound
+    U(t, r) ≤ T_{2(t+r−2)}(12) for all t, r ≥ 1; (4) that it is smaller
+    than Taylor's bound for all t ≥ 3, r ≥ 2; and (5) the corollary that
+    for t, k ≥ 2 and n ≥ T_{2(t−2)}(6k·k!) every k-colouring of F_2^n has a
+    t-dimensional subspace whose nonzero vectors all have the same colour.
+    The bounds are stated for every n at least the tower. Method of the
+    star bound: densities at r + 1 scales. A two-scale lemma (change of
+    density, a noise inequality and a box lemma for product measures) finds
+    a system of disjoint sets over which every colour that is dense at a
+    larger scale has a star, while colours that are rare are avoided; a
+    pigeonhole over the scales gives U(t, r) ≤ 2^(2^(2r·U(t−1, r))).
+    Method of the short bound: Taylor's Lemma 2.1, used in separate blocks
+    rather than nested, gives a recursion in which t and r add instead of
+    multiplying. The corollary uses the well-known reduction that the
+    indicator vectors of disjoint nonempty sets are linearly independent.
+    As far as we found, both bounds are new: a literature search on
+    2026-12-18 (arXiv, OpenAlex, Semantic Scholar, zbMATH, MathOverflow,
+    Zenodo, GitHub and the papers citing Taylor; MathSciNet and Google
+    Scholar were not used) found no stated bound better than Taylor's and
+    no theorem that implies either bound. The ideas are known in nearby
+    settings: bounds of height independent of the number of colours were
+    known for sums of integers (Sanders 2020; Chapman and Prendiville 2020)
+    and for subspaces of F_2^n (Bishnoi and Kucheriya 2026), and the star
+    argument is an analogue of those density methods for set unions. No
+    human expert has checked the proofs in words; this entry is their Lean
+    verification.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "05D05"]
+
+sources:
+  - title: "Two upper bounds for the disjoint unions theorem"
+    id: "https://github.com/tunaovul/disjoint-unions-bounds"
+    type: original-proof
+    location: "https://github.com/tunaovul/disjoint-unions-bounds/tree/bf21491d6bc7a2c78466c2a961dd913b84d10d8c"
+    relationship: other
+    note: >-
+      The proofs in words of both bounds (PROOF_SHORT.md and PROOF_STARS.md)
+      and the Lean development that this entry ports. Both were produced by
+      AI agents (Claude models) in December 2026. The short bound's step was
+      found by an agent checking the literature, and the star bound by an
+      agent refereeing the short bound. Five referee reports, each by a
+      separate AI session that had not written the argument, are in the
+      repository; they accept both proofs. The referees belong to the same
+      family of models as the authors, and no human expert has checked the
+      proofs. The repository also records a better form of the short bound,
+      T_{2(t+r−4)}(15) for t ≥ 3, r ≥ 2, and a version of the star bound
+      with a different size for each colour, both by hand only and not part
+      of this entry. As far as we found, both bounds are new (see the
+      project description for the search); the literature section of the
+      repository's README lists what was read and what was not.
+    author_endorsement: n/a
+  - title: "Ramsey's theorem for n-parameter sets"
+    authors:
+      - "R. L. Graham"
+      - "B. L. Rothschild"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 159 (1971), 257–292"
+    relationship: background
+    note: >-
+      Source of the disjoint unions theorem, the qualitative statement for
+      which this entry proves bounds. The paper itself was not read for this
+      entry.
+    author_endorsement: not-contacted
+  - title: "Bounds for the disjoint unions theorem"
+    authors:
+      - "Alan D. Taylor"
+    type: paper
+    id: "https://zbmath.org/?q=an:0468.05058"
+    location: "J. Combin. Theory Ser. A 30 (1981), 339–344"
+    relationship: background
+    note: >-
+      Theorem 3.1 is the earlier upper bound: U(t, r) is at most the stack
+      r^(3^(r^(3^(…)))) with 2r(t − 1) entries. In Lean it is written
+      (fun y => r ^ 3 ^ y)^[r * (t − 1)] 1, and star_bound_lt_taylor and
+      short_bound_lt_taylor compare it with the new bounds. Lemma 2.1 (with
+      Lemma 3.2 for the count) is the main lemma of the short bound and is
+      proved in Lean in DisjointUnions/Taylor.lean. The paper was read.
+    author_endorsement: not-contacted
+  - title: "Iterated combinatorial density theorems"
+    authors:
+      - "P. Frankl"
+      - "R. L. Graham"
+      - "V. Rödl"
+    type: paper
+    location: "J. Combin. Theory Ser. A 54 (1990), 95–111"
+    relationship: background
+    note: >-
+      Gives a different proof of the disjoint unions theorem, through
+      Ramsey's theorem for hypergraphs and Folkman's theorem. It states no
+      bound, and by our reading the bound that comes out of the proof is
+      much larger than Taylor's. Read.
+    author_endorsement: not-contacted
+  - title: "Bootstrapping partition regularity of linear systems"
+    authors:
+      - "Tom Sanders"
+    type: paper
+    id: "https://arxiv.org/abs/1904.07581"
+    location: "Proc. Edinb. Math. Soc. 63 (2020), 630–653"
+    relationship: background
+    note: >-
+      Bounds for partition regular systems of integers whose height does not
+      depend on the number of colours. The star argument is an analogue for
+      set unions of density methods of this kind, not a new method. The
+      paper does not treat set unions.
+    author_endorsement: not-contacted
+  - title: "On the Ramsey number of the Brauer configuration"
+    authors:
+      - "J. Chapman"
+      - "S. Prendiville"
+    type: paper
+    id: "https://arxiv.org/abs/1904.07567"
+    location: "Bull. Lond. Math. Soc. 52 (2020), 316–334"
+    relationship: background
+    note: >-
+      Another bound of height independent of the number of colours, for
+      Brauer configurations in the integers; one of the density methods the
+      star argument is close to.
+    author_endorsement: not-contacted
+  - title: "Multicolor vector space Ramsey numbers over the binary field"
+    authors:
+      - "A. Bishnoi"
+      - "G. Kucheriya"
+    type: preprint
+    id: "https://arxiv.org/abs/2607.17263"
+    location: "arXiv:2607.17263 (2026)"
+    relationship: background
+    note: >-
+      Bounds the k-colour Ramsey numbers of t-dimensional subspaces of F_2^n
+      by a tower of 2^(t−1) − 1 entries with top c_t·k·log k, independent of
+      k in height. The corollary of this entry, a tower of 2t − 2 entries
+      when written with top 2.3·k·log k, is smaller for every fixed t ≥ 4
+      and many colours; for t = 3 their bound is better. These comparisons
+      are by hand, not in Lean.
+    author_endorsement: not-contacted
+  - title: "Vector space Ramsey numbers and weakly Sidorenko affine configurations"
+    authors:
+      - "Bryce Frederickson"
+      - "Liana Yepremyan"
+    type: paper
+    id: "https://arxiv.org/abs/2308.13489"
+    location: "Q. J. Math. 76 (2025), 77–94"
+    relationship: background
+    note: >-
+      Bounds the same vector space Ramsey numbers by a tower of
+      (k − 1)(t − 1) + 1 entries, which is better than the corollary of this
+      entry for two colours. Comparison by hand.
+    author_endorsement: not-contacted
+  - title: "On the clique number of random Cayley graphs and related topics"
+    authors:
+      - "D. Conlon"
+      - "J. Fox"
+      - "H. T. Pham"
+      - "L. Yepremyan"
+    type: preprint
+    id: "https://arxiv.org/abs/2412.21194"
+    location: "arXiv:2412.21194 (2024)"
+    relationship: background
+    note: >-
+      Remarks, without a proof, that an adaptation of Sanders' method to
+      F_2^n gives, for two colours, a tower whose height is bounded
+      independently of t. So the corollary of this entry is an improvement
+      among bounds stated for many colours, not necessarily the best that
+      known methods give.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/tunaovul/disjoint-unions-bounds"
+    relationship: other
+    note: >-
+      The same proofs on Lean v4.33.1 and Mathlib v4.33.1, without the
+      module system, at commit bf21491d6bc7a2c78466c2a961dd913b84d10d8c.
+      This entry is its port to Lean v4.35.0 and Mathlib v4.35.0. The
+      changes are the module headers, two renamed Mathlib lemmas
+      (Finset.prod_le_one₀ and Finset.prod_le_prod₀ for the versions with
+      nonnegativity hypotheses) and the replacement of the deprecated
+      if_pos, if_neg, dif_pos, if_true and if_false by ite_eq_left,
+      ite_eq_right, dite_eq_left, ite_true and ite_false. The statements in
+      Challenge.lean are those of its Check.lean, under new names.
+
+status:
+  scope: >-
+    Formalizes, with Mathlib notions only: for t, r ≥ 2 and every
+    n ≥ T_{2(t−2)}(6r·r!), and for t, r ≥ 1 and every n ≥ T_{2(t+r−2)}(12),
+    every colouring Finset (Fin n) → Fin r has t pairwise disjoint nonempty
+    sets all of whose nonempty unions have one colour; both towers are
+    smaller than Taylor's bound (for t, r ≥ 2, respectively t ≥ 3, r ≥ 2);
+    and for t, k ≥ 2 and every n ≥ T_{2(t−2)}(6k·k!), every colouring
+    (Fin n → ZMod 2) → Fin k has a t-dimensional subspace whose nonzero
+    vectors have one colour. Not formalized: the better hand-checked form
+    T_{2(t+r−4)}(15) of the short bound, the version of the star bound with
+    a different size for each colour, the comparisons of the corollary with
+    other bounds for F_2^n, and any lower bound. The least number U(t, r)
+    is not defined in Lean; the statements say that every n at least the
+    tower works, which is the claim U(t, r) ≤ tower.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Research harness. A literature check of the disjoint unions theorem
+        by a Claude Opus 5.5 agent found Taylor's 1981 bound unimproved, and
+        the same agent found the step of the short bound. The star bound was
+        found by a Claude Opus 5.5 agent refereeing the short bound, and a
+        second referee rewrote it with better constants. The five referee
+        reports were written by separate sessions (Claude Opus 5.5 and
+        Claude Fable 5.2) that had not written the argument under review,
+        with numerical checks for small parameters. The literature search
+        was extended after each result.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "Not recorded in detail."
+    - method: agent
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean proofs written in the same harness, with standard axioms only
+        and the axioms checked by a separate session against an independent
+        restatement (Check.lean of the source repository). The short bound
+        was proved by a Claude Fable 5.2 agent. The star bound was
+        formalized from the refereed proof in words by a Claude Fable 5.2
+        lead agent that wrote the interfaces and subagents that proved the
+        parts (about 2,000 lines in 14 files). The comparisons with Taylor's
+        bound and the corollary for subspaces were proved by agents in the
+        same harness.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        For the star bound, the full proof in words.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Port of the proof to this Palomar layout (Lean v4.35.0, Mathlib
+        v4.35.0, module system, Mathlib-only Challenge) and documentation.
+      cost:
+        wall_time: "about 1 hour"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the mathematics or the Lean proof. The human maintainer
+    chose the direction and decided on publication. AI agents (Claude
+    models) found the proofs in words, refereed them, wrote the formal
+    statements and the Lean proofs, and the Lean kernel checked them. The
+    formal statements were not locked before proving; they were restated
+    independently in Check.lean of the source repository, which was
+    published with the human maintainer's approval.
+
+fidelity:
+  divergences: >-
+    None known. The theorems quantify over every n at least the tower, for
+    colourings χ : Finset (Fin n) → Fin r of all subsets of Fin n; the
+    colour of the empty set plays no role, because the unions in the
+    conclusion are unions of nonempty sets. T.biUnion D is the union of the
+    D i with i ∈ T. Towers are written with Nat.iterate:
+    (fun y => 2 ^ y)^[h] x is a tower of h twos topped by x, and Taylor's
+    bound is (fun y => r ^ 3 ^ y)^[r * (t − 1)] 1, so t = r = 2 gives
+    2 ^ 3 ^ 2 ^ 3. The comparisons are strict inequalities of natural
+    numbers. t − 2, t + r − 2 and t − 1 are natural subtraction, harmless
+    under the hypotheses. In subspace_bound, F_2^n is Fin n → ZMod 2, the
+    colouring χ is of all vectors (the colour of 0 plays no role), and the
+    dimension is Module.finrank (ZMod 2) W. short_bound_lt_taylor assumes
+    t ≥ 3, as in the source; for t = r = 2 the short bound is larger than
+    Taylor's.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the proofs, the formal statements or the novelty
+    claim. Correctness of the Lean proofs rests on the Lean kernel and the
+    independent kernels run by Comparator. The proofs in words were read by
+    five AI referee sessions (reports in the source repository), which
+    belong to the same family of models as the authors.
+
+alignment:
+  namespace: "DisjointUnionsBounds"
+  statements:
+    - source: "The star bound, U(t, r) ≤ T_{2(t−2)}(6r·r!) for t, r ≥ 2 (PROOF_STARS.md, Theorem 2)"
+      lean: "DisjointUnionsBounds.star_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        (t r n : ℕ) (ht : 2 ≤ t) (hr : 2 ≤ r)
+        (hn : (fun y => 2 ^ y)^[2 * (t − 2)] (6 * r * r.factorial) ≤ n)
+        (χ : Finset (Fin n) → Fin r) : ∃ D : Fin t → Finset (Fin n),
+        (∀ i, (D i).Nonempty) ∧ (∀ i j, i ≠ j → Disjoint (D i) (D j)) ∧
+        ∃ c, ∀ T : Finset (Fin t), T.Nonempty → χ (T.biUnion D) = c.
+    - source: "The star bound is smaller than Taylor's bound (Taylor 1981, Theorem 3.1) for t, r ≥ 2"
+      lean: "DisjointUnionsBounds.star_bound_lt_taylor"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        (fun y => 2 ^ y)^[2 * (t − 2)] (6 * r * r.factorial) <
+        (fun y => r ^ 3 ^ y)^[r * (t − 1)] 1 for 2 ≤ t and 2 ≤ r.
+    - source: "The short bound, U(t, r) ≤ T_{2(t+r−2)}(12) for t, r ≥ 1 (PROOF_SHORT.md, Theorem (a))"
+      lean: "DisjointUnionsBounds.short_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        As star_bound, with 1 ≤ t, 1 ≤ r and
+        (fun y => 2 ^ y)^[2 * (t + r − 2)] 12 ≤ n. PROOF_SHORT.md proves the
+        slightly stronger 4·U(t, r) ≤ T_{2(t+r−2)}(12); Challenge.lean states
+        U(t, r) ≤ T_{2(t+r−2)}(12).
+    - source: "The short bound is smaller than Taylor's bound for t ≥ 3, r ≥ 2"
+      lean: "DisjointUnionsBounds.short_bound_lt_taylor"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        (fun y => 2 ^ y)^[2 * (t + r − 2)] 12 <
+        (fun y => r ^ 3 ^ y)^[r * (t − 1)] 1 for 3 ≤ t and 2 ≤ r.
+    - source: "Corollary: monochromatic t-dimensional subspaces of F_2^n (README of the source repository)"
+      lean: "DisjointUnionsBounds.subspace_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        (t k n : ℕ) (ht : 2 ≤ t) (hk : 2 ≤ k)
+        (hn : (fun y => 2 ^ y)^[2 * (t − 2)] (6 * k * k.factorial) ≤ n)
+        (χ : (Fin n → ZMod 2) → Fin k) : ∃ W : Submodule (ZMod 2)
+        (Fin n → ZMod 2), Module.finrank (ZMod 2) W = t ∧
+        ∃ c, ∀ w ∈ W, w ≠ 0 → χ w = c.
+
+acknowledgements: >-
+  Mathlib. R. L. Graham and B. L. Rothschild for the theorem; A. D. Taylor
+  for the lemma used in the short bound and for the bound compared with;
+  T. Sanders, J. Chapman and S. Prendiville, and A. Bishnoi and G. Kucheriya
+  for the density methods in the integers and in F_2^n that the star
+  argument carries over to set unions.

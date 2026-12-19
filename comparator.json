@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DisjointUnionsBounds.star_bound",
+    "DisjointUnionsBounds.star_bound_lt_taylor",
+    "DisjointUnionsBounds.short_bound",
+    "DisjointUnionsBounds.short_bound_lt_taylor",
+    "DisjointUnionsBounds.subspace_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
