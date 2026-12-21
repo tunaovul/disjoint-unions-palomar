@@ -52,12 +52,18 @@ classification:
 
 sources:
   - title: "Two upper bounds for the disjoint unions theorem"
+    authors:
+      - "Tuna Ovul"
+    contributors:
+      - name: "Claude (Anthropic)"
+        role: "AI system that found the proofs and wrote the Lean development"
     id: "https://github.com/tunaovul/disjoint-unions-bounds"
-    type: original-proof
+    type: manuscript
     location: "https://github.com/tunaovul/disjoint-unions-bounds/tree/bf21491d6bc7a2c78466c2a961dd913b84d10d8c"
-    relationship: other
+    relationship: formalizes
     note: >-
-      The proofs in words of both bounds (PROOF_SHORT.md and PROOF_STARS.md)
+      The earlier public repository in which both bounds and their Lean
+      proofs first appeared. It has the proofs in words of both bounds (PROOF_SHORT.md and PROOF_STARS.md)
       and the Lean development that this entry ports. Both were produced by
       AI agents (Claude models) in December 2026. The short bound's step was
       found by an agent checking the literature, and the star bound by an
@@ -71,7 +77,7 @@ sources:
       of this entry. As far as we found, both bounds are new (see the
       project description for the search). The literature section of the
       repository's README lists what was read and what was not.
-    author_endorsement: n/a
+    author_endorsement: participated
   - title: "Ramsey's theorem for n-parameter sets"
     authors:
       - "R. L. Graham"
