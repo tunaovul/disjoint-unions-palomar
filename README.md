@@ -14,8 +14,9 @@ $$U(t,r) \le T_{2(t-2)}(6r \cdot r!) \quad (t, r \ge 2) \qquad\text{and}\qquad U
 
 and that both are smaller than Taylor's bound, the stack $r^{3^{r^{3^{\cdots}}}}$ with $2r(t-1)$
 entries. The first bound, the star bound, has a height that does not depend on the number of
-colours. As far as we found, both bounds are new, but **no human expert has checked their proofs
-in words**. The proofs in words, five AI referee reports and the literature search are in
+colours. We found no earlier statement of either bound (search of 18 December 2026), but bounds of this
+kind may be known to experts, as was the case for Folkman numbers. **No human expert has checked
+the proofs in words.** The proofs in words, five AI referee reports and the literature search are in
 [tunaovul/disjoint-unions-bounds](https://github.com/tunaovul/disjoint-unions-bounds). This entry
 is the Lean verification.
 
